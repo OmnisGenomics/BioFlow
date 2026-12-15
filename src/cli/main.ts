@@ -313,7 +313,7 @@ async function main(): Promise<void> {
       const workflowInput = await readWorkflowFile(cmd.workflowPath);
       const workflow = assertValidWorkflow(workflowInput);
 
-      const store = new LocalArtifactStore(path.resolve(".bioflow"));
+      const store = new LocalArtifactStore(path.resolve(process.env.BIOFLOW_BASE_DIR ?? ".bioflow"));
       const runId = createRunId();
       const rootInputs = [];
       for (const filePath of cmd.inputs) {
