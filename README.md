@@ -8,12 +8,16 @@ See [license and repository scope](docs/OPEN_CORE.md) for the distinction betwee
 
 ## Quickstart
 
-For the packaged CLI, download `bioflow-cli-0.0.3.tgz` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/OmnisGenomics/BioFlow/releases), verify the checksum, and install using Node 22 or 24:
+For the packaged CLI, download `bioflow-cli-0.0.4.tgz` and `SHA256SUMS.txt` from [BioFlow v0.0.4](https://github.com/OmnisGenomics/BioFlow/releases/tag/v0.0.4). Verify the checksum and install with Node 22 or 24. On Linux, run the following commands in the download directory.
 
 ```bash
-npm install --omit=dev --ignore-scripts ./bioflow-cli-0.0.3.tgz
+sha256sum -c SHA256SUMS.txt && npm install --omit=dev --ignore-scripts ./bioflow-cli-0.0.4.tgz
 npx --no-install bioflow --help
 ```
+
+Keep the original package for historical replay. Regenerate affected v0.0.3 sample-sheet previews before accepting them with v0.0.4.
+
+In the published v0.0.4 package, `run` always saves workflow records under `.bioflow` in the current working directory. If you set `BIOFLOW_BASE_DIR`, pass `--base-dir ./.bioflow` to `verify` and `report` for these runs from the same directory. The source checkout uses `BIOFLOW_BASE_DIR` for all three commands when set.
 
 For a source checkout:
 
