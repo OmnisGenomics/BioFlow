@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.4 — unpublished candidate
+## 0.0.5 — unpublished candidate
+
+- Workflow runs now save evidence in `BIOFLOW_BASE_DIR` when set, matching `verify` and `report`. With the variable unset, all three commands still use `.bioflow` in the current directory. [PR #19](https://github.com/OmnisGenomics/BioFlow/pull/19) covers default, relative and absolute paths.
+- Existing records stay in place. To verify a v0.0.4 workflow from its original working directory, use `bioflow verify <runId> --base-dir ./.bioflow`. Generating a report adds the report to the run manifest. Use a copy if the archive must remain unchanged.
+
+## 0.0.4 — 2026-10-12
 
 - Preserve terminal-newline stability in Illumina sample sheets with trailing sections. Repeated cleanup no longer adds a blank line, and otherwise normalized exports preview as unchanged. Intentional blank lines and quoted multiline data remain preserved. ([PR #16](https://github.com/OmnisGenomics/BioFlow/pull/16))
 - Preserve malformed or unreadable run manifests. Initialization treats only `ENOENT` as missing, instead of silently replacing damaged evidence with an empty manifest. ([PR #17](https://github.com/OmnisGenomics/BioFlow/pull/17))
